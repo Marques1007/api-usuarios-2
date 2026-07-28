@@ -1,0 +1,161 @@
+========================================
+27/07/2026
+https://start.spring.io/
+java
+maven
+4.1.0 spring boot
+br.com.cotiinformatica
+api-usuarios
+jar
+yaml
+21
+
+spring boot
+spring boot dev tools
+lombok
+mysqldriver
+postgree driver (quando for postgre)
+spring data jpa
+
+generate
+descompacta na workspace correspondente
+
+
+livro
+domain driven design
+destilado
+yau
+
+criar repositorio no github
+
+git init
+
+git branch -m main
+
+git add .
+
+git commit -m 'versao inicial'
+
+copiar esse comando lá no github:
+git remote add origin https://github.com/Marques1007/api-usuarios-2.git
+
+git push origin main
+
+prompt para criar o arquivo
+docker-compose.yml
+
+Escreva um arquivo docker-compose.yml para um projeto chamado api-suarios contendo 2 serviços:
+- MySQL
+	Versão: 8
+	Porta: 3307
+	Usuário: root
+	Senha: coti
+	Banco de dados: db-usuarios
+- PhpMyAdmin
+	Porta: 5052
+	Usuário: root
+	Senha: coti
+	Conectado ao mysql
+Crie volumes para armazenar os dados dos contêiners
+Crie uma rede compartilhada para os contêiners
+Crie health ckecks para o mysql e o phpmyadmin
+
+gerou isso:
+
+name: api-usuarios
+
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: api-usuarios-mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: coti
+      MYSQL_DATABASE: db-usuarios
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    networks:
+      - api-usuarios-network
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h localhost -u root -pcoti --silent"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: api-usuarios-phpmyadmin
+    restart: unless-stopped
+
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: coti
+
+    ports:
+      - "5052:80"
+
+    volumes:
+      - phpmyadmin_data:/sessions
+
+    networks:
+      - api-usuarios-network
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "php -r \"exit(@fsockopen('localhost', 80) ? 0 : 1);\""
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+
+volumes:
+  mysql_data:
+    name: api-usuarios-mysql-data
+
+  phpmyadmin_data:
+    name: api-usuarios-phpmyadmin-data
+
+
+networks:
+  api-usuarios-network:
+    name: api-usuarios-network
+    driver: bridge
+
+localhost:5052 para abrir a ferramente de banco do mysql
+
+criou os pacotes
+
+configurations
+controllers
+dtos
+entities
+repositories
+services
+
+criou dentro de entities java class:
+Perfil
+Usuario
