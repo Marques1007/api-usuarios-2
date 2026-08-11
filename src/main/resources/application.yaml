@@ -21,3 +21,7 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.MySQLDialect
 
+jwt:
+  secretkey: 960df114-3f73-4057-a6a0-986140db215e
+  expiration: 3600000
+

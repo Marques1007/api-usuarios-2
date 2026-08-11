@@ -30,6 +30,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
     @Query("""
         SELECT u 
         FROM Usuario u
+        JOIN u.perfil p
         WHERE u.email = :email
         AND u.senha = :senha   
     """)
@@ -37,4 +38,16 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
             @Param("email") String email,
             @Param("senha") String senha);
 
+    /*
+        Consulta que retorne os dados do usuário
+        atraves do email informado
+     */
+    @Query("""
+        SELECT u 
+        FROM Usuario u
+        JOIN u.perfil p
+        WHERE u.email = :email
+    """)
+    Usuario findByEmail(
+            @Param("email") String email);
 }
