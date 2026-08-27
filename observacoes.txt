@@ -189,3 +189,154 @@ https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-
     <version>4.1.0</version>
     <scope>compile</scope>
 </dependency>
+
+======================
+10/08/2026
+
+selects exemplos
+SELECT b
+FROM Boleto b
+JOIN b.usuario u
+WHERE u.nome = :nome
+List<Boleto> findByUsuario(String nome);
+
+SELECT u
+FROM Usuario u
+JOIN u.boletos b
+WHERE u.nome = :nome
+Usuario findBoletos(String nome);
+
+SELECT p
+FROM Perfil p
+JOIN p.usuarios u
+WHERE p.nome = :perfil
+
+{
+    id: 1,
+    nome: "Leo",
+    boletos: [
+		{ id: 1, data:  },
+		{ id: 1, data:  },
+	]
+}
+
+[
+   { id: 1, data: '', usuário:  },
+   { id: 1, data: '', usuário:  },
+]
+
+
+gpt 
+Com base na classe abaixo adicione uma configuração que permita o preenchimento de um TOKEN JWT no cabeçalho das requisições da API:
+
+package br.com.cotiinformatica.api_usuarios.configurations;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Bean;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.Contact;
+
+@Configuration
+public class SwaggerConfiguration {
+
+    @Bean
+    public OpenAPI apiDocumentation() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("API Usuários - COTI Informática")
+                        .version("1.0.0")
+                        .description("API para gerenciamento de usuários.")
+                        .contact(new Contact().name("COTI Informática"))
+                );
+    }
+}
+
+====================================
+12/08/2026
+iniciando um projeto angular
+atualizar o angular
+botao direito na pasta angular git bash here (+opcões)
+npm install -g npm
+npm install -g @angular/cli
+verificar a versao do angular que está instalada
+ng version
+ng new web-usuarios
+yes
+css (enter)
+rendering = n
+ferramenta IA = none
+acessando a pasta do projeto
+cd web-usuarios
+code . (abrir vs code)
+file preference extensions
+instalar essas bibliotecas no angular (node)
+angular language service
+angular auto import
+app
+src
+app
+app.html (pagina que abre no navegador)
+apagar tudo
+<router-outlet></router-outlet>
+no terminal
+ng g c criar-usuasrio --skip-tests
+whould you lik.... = y
+ng g c autenticar-usuario --skip-tests
+ng c painel-principal --skip-tests
+depois que autenticar será direcionado para essa tela
+mapeamento de rotas
+entrar no arquivo:
+app.routes.ts
+export const routes: Routes = [
+{
+    path: 'autenticar-usuario',
+    component: AutenticarUsuario
+},
+{
+    path: 'criar-usuario',
+    component: CriarUsuario
+},
+{
+    path: 'painel-principal',
+    component: PainelPrincipal
+}
+
+];
+
+obs:
+importar com ctrl+. em cima do componente
+
+para instalar o bootstrap 
+no terminal code
+npm install --save bootstrap
+
+no arquivo angular.json
+mudar as linhas 
+29            "styles": [
+              "src/styles.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css"
+            ],
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            ]
+
+
+rodar o projeto no navegador
+node executar
+ng s -o 
+
+prompt para o chatgpt para criar o html
+
+Estou desenvolvendo um projeto em Angular 22 chamado WebUsuarios
+Tambem estou usando bootstrap 5
+Preciso escrever o HTML de um componente de página de autenticação de usuários.
+Esta página deve ter um card centralizado com sombra e um formulário com os campos email e senha para preenchimento. Um botão Entrar e um link para uma página e que o usuario possa criar sua conta.
+Não crie CSS e não escreva nada em TypeScript
+
+no cors é que faz a ligação entre o back e o front
+para que o front possa acessar o back
+aplication.yaml cors
+
+http client 
+para jogar os dados do front para o back

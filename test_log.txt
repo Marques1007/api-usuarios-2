@@ -1,0 +1,7 @@
+﻿.\mvnw.cmd : ^CCannot start maven from wrapper  
+No linha:2 caractere:1
++ .\mvnw.cmd test -Dtest=CriarUsuarioTest -v 2>&1 | Tee-Object test_log ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (^CCannot start maven from wrapper  :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

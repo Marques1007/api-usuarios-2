@@ -25,3 +25,6 @@ jwt:
   secretkey: 960df114-3f73-4057-a6a0-986140db215e
   expiration: 3600000
 
+cors:
+  enable: http://localhost:4200
+
